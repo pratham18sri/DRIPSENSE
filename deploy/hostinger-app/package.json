@@ -1,0 +1,35 @@
+{
+  "name": "forme-clothing-store",
+  "version": "1.0.0",
+  "description": "FORME - Premium Contemporary Unisex Clothing Ecommerce Platform (MERN)",
+  "main": "server/dist/server/src/index.js",
+  "scripts": {
+    "start": "node server/dist/server/src/index.js",
+    "owner:create": "node server/dist/scripts/owner-create.js",
+    "jobs:run": "node server/dist/server/src/jobs/reservation-cleanup.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^5.1.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.12.1",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.10.0",
+    "qrcode": "^1.5.4",
+    "razorpay": "^2.9.6",
+    "sharp": "^0.33.5",
+    "speakeasy": "^2.0.0",
+    "uuid": "^11.1.0",
+    "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

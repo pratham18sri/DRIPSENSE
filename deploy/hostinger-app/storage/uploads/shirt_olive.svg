@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700">
+      <defs>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="20" stdDeviation="18" flood-opacity="0.18" flood-color="#1C1B19"/>
+        </filter>
+      </defs>
+      <path d="M300 40 C300 20 280 20 280 35 C280 50 300 65 300 80" fill="none" stroke="#8B7E74" stroke-width="6" stroke-linecap="round"/>
+      <path d="M175 115 L300 80 L425 115" fill="none" stroke="#B8977E" stroke-width="9" stroke-linecap="round"/>
+      <g filter="url(#shadow)">
+        <path d="M190 110 L85 260 L135 285 L205 200 Z" fill="#585C4F"/>
+        <path d="M410 110 L515 260 L465 285 L395 200 Z" fill="#585C4F"/>
+        <path d="M195 110 C250 120 350 120 405 110 L425 500 L175 500 Z" fill="#585C4F"/>
+        <path d="M260 100 L300 140 L280 145 L250 105 Z" fill="#585C4F" stroke="rgba(0,0,0,0.25)" stroke-width="2"/>
+        <path d="M340 100 L300 140 L320 145 L350 105 Z" fill="#585C4F" stroke="rgba(0,0,0,0.25)" stroke-width="2"/>
+        <line x1="300" y1="140" x2="300" y2="500" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>
+        <circle cx="300" cy="180" r="4" fill="#E5E0D8" stroke="#1C1B19" stroke-width="1"/>
+        <circle cx="300" cy="240" r="4" fill="#E5E0D8" stroke="#1C1B19" stroke-width="1"/>
+        <circle cx="300" cy="300" r="4" fill="#E5E0D8" stroke="#1C1B19" stroke-width="1"/>
+        <circle cx="300" cy="360" r="4" fill="#E5E0D8" stroke="#1C1B19" stroke-width="1"/>
+        <circle cx="300" cy="420" r="4" fill="#E5E0D8" stroke="#1C1B19" stroke-width="1"/>
+      </g>
+    </svg>

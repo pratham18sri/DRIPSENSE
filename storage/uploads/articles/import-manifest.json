@@ -1,0 +1,165 @@
+{
+  "generatedAt": "2026-12-26",
+  "brandLogos": {
+    "fullLogo": "/logo/drip-sense-logo.png",
+    "fullLogoWebp": "/logo/drip-sense-logo.webp",
+    "symbolMaroon": "/logo/drip-sense-symbol-maroon.png",
+    "symbolBlack": "/logo/drip-sense-symbol-black.png",
+    "favicon": "/favicon.png"
+  },
+  "articles": [
+    {
+      "group": "A",
+      "archive": "WhatsApp Unknown 2026-12-26 at 10.01.20 PM.zip",
+      "slug": "ds-spine-star-panelled-tee",
+      "title": "DRIP SENSE ACID-WASH SPINE STAR TEE",
+      "category": "t-shirts",
+      "color": {
+        "name": "Washed Charcoal",
+        "hex": "#2E2E30"
+      },
+      "wardrobeEligible": true,
+      "hasBuiltInHanger": false,
+      "coverImage": "/uploads/articles/ds-spine-star-panelled-tee/front-studio.webp",
+      "cutoutImage": "/uploads/articles/ds-spine-star-panelled-tee/wardrobe-cutout.png",
+      "images": [
+        "/uploads/articles/ds-spine-star-panelled-tee/front-studio.webp",
+        "/uploads/articles/ds-spine-star-panelled-tee/back-studio.webp",
+        "/uploads/articles/ds-spine-star-panelled-tee/front-model.webp",
+        "/uploads/articles/ds-spine-star-panelled-tee/back-model.webp"
+      ]
+    },
+    {
+      "group": "B",
+      "archive": "WhatsApp Unknown 2026-12-26 at 10.01.30 PM.zip",
+      "slug": "ds-raw-seam-eye-star-tee",
+      "title": "DRIP SENSE RAW-SEAM EYE STAR TEE",
+      "category": "t-shirts",
+      "color": {
+        "name": "Vintage Charcoal",
+        "hex": "#464744"
+      },
+      "wardrobeEligible": true,
+      "hasBuiltInHanger": true,
+      "coverImage": "/uploads/articles/ds-raw-seam-eye-star-tee/front-hanger.webp",
+      "cutoutImage": "/uploads/articles/ds-raw-seam-eye-star-tee/wardrobe-cutout.png",
+      "images": [
+        "/uploads/articles/ds-raw-seam-eye-star-tee/front-hanger.webp",
+        "/uploads/articles/ds-raw-seam-eye-star-tee/back-hanger.webp",
+        "/uploads/articles/ds-raw-seam-eye-star-tee/front-model.webp",
+        "/uploads/articles/ds-raw-seam-eye-star-tee/back-model.webp"
+      ]
+    },
+    {
+      "group": "C",
+      "archive": "WhatsApp Unknown 2026-12-26 at 10.01.37 PM.zip",
+      "slug": "ds-katana-star-zip-hoodie",
+      "title": "DRIP SENSE KATANA & DS STAR ZIP HOODIE",
+      "category": "hoodies",
+      "color": {
+        "name": "Washed Black",
+        "hex": "#1E2022"
+      },
+      "wardrobeEligible": false,
+      "wardrobeExclusionReason": "Source flat-lay framing crops sleeve cuffs; upload full uncropped garment photo for Wardrobe.",
+      "coverImage": "/uploads/articles/ds-katana-star-zip-hoodie/front.webp",
+      "images": [
+        "/uploads/articles/ds-katana-star-zip-hoodie/front.webp",
+        "/uploads/articles/ds-katana-star-zip-hoodie/back.webp"
+      ]
+    },
+    {
+      "group": "D",
+      "archive": "WhatsApp Unknown 2026-12-26 at 10.01.55 PM.zip",
+      "slug": "ds-california-23-vneck-jersey",
+      "title": "DRIP SENSE CALIFORNIA 23 V-NECK JERSEY",
+      "category": "t-shirts",
+      "wardrobeEligible": false,
+      "wardrobeExclusionReason": "Composite side-by-side layout with overlapping sleeves; upload isolated garment flat-lay/hanger cutout for Wardrobe.",
+      "variants": [
+        {
+          "colorName": "Washed Charcoal",
+          "colorHex": "#2A2B2D",
+          "images": [
+            "/uploads/articles/ds-california-23-vneck-jersey/charcoal-front.webp",
+            "/uploads/articles/ds-california-23-vneck-jersey/charcoal-back.webp",
+            "/uploads/articles/ds-california-23-vneck-jersey/charcoal-composite.webp"
+          ]
+        },
+        {
+          "colorName": "Espresso Brown",
+          "colorHex": "#3D312B",
+          "images": [
+            "/uploads/articles/ds-california-23-vneck-jersey/espresso-front.webp",
+            "/uploads/articles/ds-california-23-vneck-jersey/espresso-back.webp",
+            "/uploads/articles/ds-california-23-vneck-jersey/espresso-composite.webp"
+          ]
+        }
+      ],
+      "coverImage": "/uploads/articles/ds-california-23-vneck-jersey/charcoal-front.webp",
+      "images": [
+        "/uploads/articles/ds-california-23-vneck-jersey/charcoal-front.webp",
+        "/uploads/articles/ds-california-23-vneck-jersey/charcoal-back.webp",
+        "/uploads/articles/ds-california-23-vneck-jersey/charcoal-composite.webp",
+        "/uploads/articles/ds-california-23-vneck-jersey/espresso-front.webp",
+        "/uploads/articles/ds-california-23-vneck-jersey/espresso-back.webp",
+        "/uploads/articles/ds-california-23-vneck-jersey/espresso-composite.webp"
+      ]
+    },
+    {
+      "group": "E",
+      "archive": "WhatsApp Unknown 2026-12-26 at 10.02.01 PM.zip",
+      "slug": "ds-axepeak-flame-street-jersey",
+      "title": "DRIP SENSE FLAME-PANELLED STREET JERSEY",
+      "category": "t-shirts",
+      "wardrobeEligible": false,
+      "wardrobeExclusionReason": "Composite side-by-side layout; upload isolated garment flat-lay/hanger cutout for Wardrobe.",
+      "variants": [
+        {
+          "colorName": "Espresso Brown",
+          "colorHex": "#4B3B31",
+          "images": [
+            "/uploads/articles/ds-axepeak-flame-street-jersey/espresso-front.webp",
+            "/uploads/articles/ds-axepeak-flame-street-jersey/espresso-back.webp",
+            "/uploads/articles/ds-axepeak-flame-street-jersey/espresso-composite.webp"
+          ]
+        },
+        {
+          "colorName": "Washed Charcoal",
+          "colorHex": "#343638",
+          "images": [
+            "/uploads/articles/ds-axepeak-flame-street-jersey/charcoal-front.webp",
+            "/uploads/articles/ds-axepeak-flame-street-jersey/charcoal-back.webp",
+            "/uploads/articles/ds-axepeak-flame-street-jersey/charcoal-composite.webp"
+          ]
+        }
+      ],
+      "coverImage": "/uploads/articles/ds-axepeak-flame-street-jersey/espresso-front.webp",
+      "images": [
+        "/uploads/articles/ds-axepeak-flame-street-jersey/espresso-front.webp",
+        "/uploads/articles/ds-axepeak-flame-street-jersey/espresso-back.webp",
+        "/uploads/articles/ds-axepeak-flame-street-jersey/espresso-composite.webp",
+        "/uploads/articles/ds-axepeak-flame-street-jersey/charcoal-front.webp",
+        "/uploads/articles/ds-axepeak-flame-street-jersey/charcoal-back.webp",
+        "/uploads/articles/ds-axepeak-flame-street-jersey/charcoal-composite.webp"
+      ]
+    },
+    {
+      "group": "G",
+      "archive": "Standalone image upload (grey lower)",
+      "slug": "ds-grey-wide-leg-fleece-lower",
+      "title": "DRIP SENSE GREY WIDE-LEG STAR LOWER",
+      "category": "pants",
+      "color": {
+        "name": "Heather Grey",
+        "hex": "#9A9B9F"
+      },
+      "wardrobeEligible": false,
+      "wardrobeExclusionReason": "Supplied as model lower-body photograph; upload isolated full-garment trouser shot for Wardrobe clamp hanger.",
+      "coverImage": "/uploads/articles/ds-grey-wide-leg-fleece-lower/front-model.webp",
+      "images": [
+        "/uploads/articles/ds-grey-wide-leg-fleece-lower/front-model.webp"
+      ]
+    }
+  ]
+}

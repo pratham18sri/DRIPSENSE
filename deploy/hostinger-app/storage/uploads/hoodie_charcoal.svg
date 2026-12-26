@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700">
+      <defs>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="20" stdDeviation="18" flood-opacity="0.18" flood-color="#1C1B19"/>
+        </filter>
+      </defs>
+      <path d="M300 40 C300 20 280 20 280 35 C280 50 300 65 300 80" fill="none" stroke="#8B7E74" stroke-width="6" stroke-linecap="round"/>
+      <path d="M170 120 L300 80 L430 120" fill="none" stroke="#B8977E" stroke-width="10" stroke-linecap="round"/>
+      <g filter="url(#shadow)">
+        <path d="M180 120 L90 280 L140 300 L210 220 Z" fill="#232220"/>
+        <path d="M420 120 L510 280 L460 300 L390 220 Z" fill="#232220"/>
+        <path d="M190 130 C240 145 360 145 410 130 L435 480 C435 495 420 505 405 505 L195 505 C180 505 165 495 165 480 Z" fill="#232220"/>
+        <path d="M220 370 L380 370 L395 470 L205 470 Z" fill="#232220" stroke="rgba(0,0,0,0.15)" stroke-width="2"/>
+        <path d="M230 130 C230 70 370 70 370 130 C340 160 260 160 230 130 Z" fill="#232220" stroke="rgba(0,0,0,0.2)" stroke-width="3"/>
+        <path d="M280 145 Q275 220 285 270" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="4" stroke-linecap="round"/>
+        <path d="M320 145 Q325 220 315 270" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="4" stroke-linecap="round"/>
+        <path d="M165 485 L435 485 L435 515 C435 520 430 525 425 525 L175 525 C170 525 165 520 165 515 Z" fill="#232220" opacity="0.9"/>
+      </g>
+    </svg>

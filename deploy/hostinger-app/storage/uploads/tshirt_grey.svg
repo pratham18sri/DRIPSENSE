@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700">
+      <defs>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="20" stdDeviation="18" flood-opacity="0.18" flood-color="#1C1B19"/>
+        </filter>
+      </defs>
+      <path d="M300 40 C300 20 280 20 280 35 C280 50 300 65 300 80" fill="none" stroke="#8B7E74" stroke-width="6" stroke-linecap="round"/>
+      <path d="M180 115 L300 80 L420 115" fill="none" stroke="#B8977E" stroke-width="9" stroke-linecap="round"/>
+      <g filter="url(#shadow)">
+        <path d="M200 110 L100 210 L145 245 L215 190 Z" fill="#9B9995"/>
+        <path d="M400 110 L500 210 L455 245 L385 190 Z" fill="#9B9995"/>
+        <path d="M200 110 C250 125 350 125 400 110 L425 490 L175 490 Z" fill="#9B9995"/>
+        <path d="M255 105 C270 125 330 125 345 105 C330 95 270 95 255 105 Z" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="4"/>
+      </g>
+    </svg>
