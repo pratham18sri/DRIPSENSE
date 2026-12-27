@@ -106,11 +106,11 @@ export const DropProductCard: React.FC<DropProductCardProps> = ({
           </div>
 
           {/* Bottom Card Footer */}
-          <div className="pt-2 flex items-center justify-between font-mono text-[9px] sm:text-[10px] uppercase tracking-wider">
-            <span className="font-bold truncate max-w-[65%] text-[#F0EFDA]">
+          <div className="pt-2 flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-tight tabular-nums">
+            <span className="font-semibold truncate max-w-[66%] text-[#F0EFDA]">
               {product.title}
             </span>
-            <span className="text-[#FF1717] font-black shrink-0">
+            <span className="text-[#FF1717] font-bold shrink-0">
               {priceFormatted}
             </span>
           </div>

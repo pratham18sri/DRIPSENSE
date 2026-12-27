@@ -227,11 +227,11 @@ export const VerticalProductMarquee: React.FC<VerticalProductMarqueeProps> = ({ 
             <span className="font-mono text-xs text-[#A6A59A] uppercase tracking-wider block">
               {categoryText}
             </span>
-            <span className="font-condensed font-semibold text-sm sm:text-base text-[#F0EFDA] uppercase tracking-wide block line-clamp-1 group-hover:text-[#FF1717] transition-colors">
+            <span className="font-mono font-semibold text-xs sm:text-sm text-[#F0EFDA] uppercase tracking-[-0.015em] block line-clamp-2 leading-snug group-hover:text-[#FF1717] transition-colors">
               {p.title}
             </span>
-            <div className="flex items-center justify-center gap-2 font-mono text-xs sm:text-sm">
-              <span className="font-semibold text-[#FF4D4D]">{priceText}</span>
+            <div className="flex items-center justify-center gap-2 font-mono text-xs sm:text-sm tabular-nums mt-0.5">
+              <span className="font-bold text-[#FF4D4D]">{priceText}</span>
               <span className="text-[#F0EFDA]/80 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                 · VIEW PRODUCT
               </span>
@@ -245,17 +245,20 @@ export const VerticalProductMarquee: React.FC<VerticalProductMarqueeProps> = ({ 
   return (
     <div
       ref={containerRef}
-      className="w-full md:w-[30%] bg-[#0A0A0A] border-t md:border-t-0 md:border-l border-[#FF1717]/40 flex flex-col justify-between overflow-hidden relative select-none h-[620px] md:h-auto md:min-h-[88vh]"
+      className="w-full lg:w-[30%] bg-[#0A0A0A] border-t lg:border-t-0 lg:border-l border-[#FF1717]/40 flex flex-col justify-between overflow-hidden relative select-none h-[500px] sm:h-[540px] lg:h-auto lg:min-h-0"
       aria-label="Featured Cuts Continuous Downward Garment Showcase"
     >
       {/* 1. Top Merchandising Bar */}
-      <div className="flex items-center justify-between border-b border-[#2C2C2C] px-5 py-3.5 bg-[#0D0D0D] z-10 shrink-0">
+      <div
+        id="featured-cuts-bar"
+        className="flex items-center justify-between border-b border-[#2C2C2C] px-5 py-3.5 bg-[#0D0D0D] z-10 shrink-0"
+      >
         <span className="font-mono text-xs uppercase tracking-widest text-[#F0EFDA] font-semibold">
           FEATURED CUTS
         </span>
 
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-[#FF4D4D] font-semibold">
+          <span className="font-mono text-xs text-[#FF4D4D] font-semibold tabular-nums">
             {String(uniqueCount).padStart(2, '0')} {uniqueCount === 1 ? 'PIECE' : 'PIECES'}
           </span>
 
@@ -324,7 +327,7 @@ export const VerticalProductMarquee: React.FC<VerticalProductMarqueeProps> = ({ 
       {/* 3. Stationary Bottom Red SHOP NOW CTA Button */}
       <Link
         to="/shop"
-        className="w-full py-4 sm:py-4.5 bg-[#FF1717] hover:bg-[#E01414] text-white font-condensed font-bold text-lg tracking-widest text-center uppercase transition-colors shadow-2xl block shrink-0 z-20"
+        className="w-full py-4 sm:py-4.5 bg-[#FF1717] hover:bg-[#E01414] text-white font-display font-bold text-base sm:text-lg tracking-[0.08em] text-center uppercase transition-colors shadow-2xl block shrink-0 z-20"
       >
         SHOP NOW
       </Link>

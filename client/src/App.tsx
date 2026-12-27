@@ -6,6 +6,8 @@ import { SearchDrawer } from './components/SearchDrawer.js';
 import { EditorialFooter } from './components/EditorialFooter.js';
 import { ScrollToTop } from './components/ScrollToTop.js';
 import { CustomerGuard, OwnerGuard } from './components/RouteGuards.js';
+import { StorefrontProvider, useStorefront } from './context/StorefrontContext.js';
+import { AboutPage } from './pages/AboutPage.js';
 
 // Storefront Pages
 import { HomePage } from './pages/HomePage.js';
@@ -48,26 +50,60 @@ import { OwnerSettingsPage } from './pages/owner/OwnerSettingsPage.js';
 import { OwnerSecurityPage } from './pages/owner/OwnerSecurityPage.js';
 import { OwnerAuditPage } from './pages/owner/OwnerAuditPage.js';
 
-const StorefrontLayout: React.FC = () => {
+const StorefrontLayoutInner: React.FC = () => {
   const location = useLocation();
   const isDrops = location.pathname === '/drops';
+  const { settings } = useStorefront();
+  const texCfg = settings.backgroundTexture;
+  const textureActive = texCfg?.enabled !== false && Boolean(texCfg?.textureUrl);
+  const textureUrl = texCfg?.textureUrl || '/textures/charcoal-texture.webp';
+  const overlayOpacity = Math.min(0.9, Math.max(0, texCfg?.overlayOpacity ?? 0.42));
 
   return (
     <div
-      className={`bg-raw-bg text-raw-cream flex flex-col font-sans selection:bg-raw-accent selection:text-white ${
-        isDrops ? 'h-screen max-h-screen overflow-hidden' : 'min-h-screen'
+      className={`relative bg-[#101010] text-raw-cream flex flex-col font-sans selection:bg-raw-accent selection:text-white ${
+        isDrops ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : 'min-h-screen'
       }`}
     >
-      <FloatingHeader />
-      <CartDrawer />
-      <SearchDrawer />
-      <div className={`flex-1 ${isDrops ? 'h-screen max-h-screen overflow-hidden' : ''}`}>
-        <Outlet />
+      {/* Shared Storefront Charcoal Textured Surface (Lightweight cached pattern + dark readability veil) */}
+      {textureActive && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              backgroundImage: `url("${textureUrl}")`,
+              backgroundRepeat: 'repeat',
+              backgroundSize: '1400px auto',
+              backgroundPosition: 'top center',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{ backgroundColor: `rgba(12, 12, 12, ${overlayOpacity})` }}
+          />
+        </>
+      )}
+
+      <div className={`relative z-10 flex flex-col flex-1 ${isDrops ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''}`}>
+        <FloatingHeader />
+        <CartDrawer />
+        <SearchDrawer />
+        <div className={`flex-1 ${isDrops ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''}`}>
+          <Outlet />
+        </div>
+        {!isDrops && <EditorialFooter />}
       </div>
-      {!isDrops && <EditorialFooter />}
     </div>
   );
 };
+
+const StorefrontLayout: React.FC = () => (
+  <StorefrontProvider>
+    <StorefrontLayoutInner />
+  </StorefrontProvider>
+);
 
 export const App: React.FC = () => {
   return (
@@ -100,7 +136,7 @@ export const App: React.FC = () => {
               </CustomerGuard>
             }
           />
-          <Route path="/about" element={<Navigate to="/" replace />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/policies" element={<PoliciesPage />} />
         </Route>

@@ -5,14 +5,14 @@ export const PoliciesPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'shipping' | 'returns' | 'privacy' | 'terms'>('shipping');
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-28 pb-24 text-raw-cream">
+    <div className="min-h-screen pt-28 pb-24 text-raw-cream">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="border-b border-raw-border pb-8 mb-10">
           <span className="font-mono text-xs uppercase tracking-widest text-raw-accent block mb-2">
             [ ATELIER POLICIES ]
           </span>
-          <h1 className="font-display font-black text-5xl sm:text-6xl uppercase tracking-tighter">
+          <h1 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tighter break-words">
             LEGAL & OPERATIONS
           </h1>
           <p className="font-mono text-xs text-raw-muted uppercase tracking-wider mt-2">

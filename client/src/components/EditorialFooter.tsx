@@ -19,6 +19,7 @@ export const EditorialFooter: React.FC = () => {
   const [owners, setOwners] = useState<OwnerContact[]>([
     { name: 'Pratham', phone: '+91 70177 89326', roleLabel: 'Co-Founder' },
     { name: 'Priyanshu', phone: '+91 94859 04720', roleLabel: 'Co-Founder' },
+    { name: 'Sachin', phone: '+91 98709 04536', roleLabel: 'Co-Founder' },
   ]);
   const [instagramUrl, setInstagramUrl] = useState('');
 
@@ -52,7 +53,7 @@ export const EditorialFooter: React.FC = () => {
   };
 
   return (
-    <footer className="bg-raw-bg border-t border-raw-border mt-20 pt-16 pb-12 px-4 md:px-8 text-raw-cream">
+    <footer className="bg-[#0B0B0B]/92 border-t border-raw-border mt-20 pt-16 pb-[calc(3rem+env(safe-area-inset-bottom))] px-4 md:px-8 text-raw-cream">
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Top Info Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 border-b border-raw-border pb-12">
@@ -72,45 +73,58 @@ export const EditorialFooter: React.FC = () => {
               </div>
             </div>
 
-            <div className="space-y-3 text-sm text-raw-muted">
-              <p className="flex items-center gap-2 text-raw-cream">
-                <MapPin className="w-4 h-4 text-raw-accent shrink-0" />
+            <div className="space-y-4 text-sm text-raw-muted">
+              <p className="flex items-start gap-2 text-raw-cream">
+                <MapPin className="w-4 h-4 text-raw-accent shrink-0 mt-0.5" />
                 <span>{locationSummary}</span>
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                {owners.map((owner) => {
-                  const digits = owner.phone.replace(/\D/g, '');
-                  const telHref = `tel:+${digits}`;
-                  const waHref = `https://wa.me/${digits}`;
-                  return (
-                    <div
-                      key={owner.name}
-                      className="border border-raw-border bg-raw-surface p-3 space-y-1.5"
-                    >
-                      <span className="font-semibold text-raw-cream text-sm block">
-                        {owner.name}
-                      </span>
-                      <span className="font-mono text-xs text-raw-muted block">{owner.phone}</span>
-                      <div className="flex items-center gap-3 pt-1 font-mono text-xs">
-                        <a
-                          href={telHref}
-                          className="inline-flex items-center gap-1 text-raw-cream hover:text-raw-accent transition-colors"
-                        >
-                          <Phone className="w-3.5 h-3.5 text-raw-accent" /> Call
-                        </a>
-                        <a
-                          href={waHref}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
-                        </a>
+              <div id="founders" className="space-y-2.5 pt-1">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-raw-accent font-semibold block">
+                  Meet the Founders
+                </span>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {owners.map((owner) => {
+                    const digits = owner.phone.replace(/\D/g, '');
+                    const telHref = `tel:+${digits}`;
+                    const waHref = `https://wa.me/${digits}`;
+                    return (
+                      <div
+                        key={`${owner.name}-${digits}`}
+                        className="border border-raw-border bg-raw-surface p-3.5 flex flex-col justify-between gap-2.5 min-w-0"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-semibold text-raw-cream text-sm block truncate">
+                            {owner.name}
+                          </span>
+                          <span className="font-mono text-xs text-raw-muted block break-words">
+                            {owner.phone}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
+                          <a
+                            href={telHref}
+                            aria-label={`Call ${owner.name} at ${owner.phone}`}
+                            className="flex-1 min-h-[38px] px-2.5 py-1.5 border border-raw-border bg-raw-bg hover:border-raw-accent text-raw-cream hover:text-raw-accent inline-flex items-center justify-center gap-1.5 transition-colors"
+                          >
+                            <Phone className="w-3.5 h-3.5 text-raw-accent shrink-0" />
+                            <span>Call</span>
+                          </a>
+                          <a
+                            href={waHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Message ${owner.name} on WhatsApp`}
+                            className="flex-1 min-h-[38px] px-2.5 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white inline-flex items-center justify-center gap-1.5 transition-colors"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span>WhatsApp</span>
+                          </a>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
@@ -151,7 +165,7 @@ export const EditorialFooter: React.FC = () => {
         </div>
 
         {/* Row of Rectangular Outlined Navigation Links */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 font-mono text-xs tracking-wider uppercase text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-2 font-mono text-xs tracking-wider uppercase text-center">
           <Link
             to="/shop"
             className="py-3 border border-raw-border bg-raw-surface hover:border-raw-accent hover:text-raw-accent transition-colors"
@@ -175,6 +189,12 @@ export const EditorialFooter: React.FC = () => {
             className="py-3 border border-raw-border bg-raw-surface hover:border-raw-accent hover:text-raw-accent transition-colors text-raw-accent"
           >
             SALE
+          </Link>
+          <Link
+            to="/about"
+            className="py-3 border border-raw-border bg-raw-surface hover:border-raw-accent hover:text-raw-accent transition-colors"
+          >
+            ABOUT
           </Link>
           <Link
             to="/contact"

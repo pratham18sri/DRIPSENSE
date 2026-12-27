@@ -22,6 +22,7 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
   const modalContainerRef = useRef<HTMLDivElement>(null);
   const modalBoxRef = useRef<HTMLDivElement>(null);
   const imagePanelRef = useRef<HTMLDivElement>(null);
+  const mainImgRef = useRef<HTMLImageElement>(null);
   const detailsPanelRef = useRef<HTMLDivElement>(null);
 
   const [selectedSize, setSelectedSize] = useState<string>('');
@@ -253,9 +254,10 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
                 onClick={() => setIsZoomOpen(true)}
               >
                 <img
+                  ref={mainImgRef}
                   src={selectedImage}
                   alt={product.title}
-                  className="max-h-[360px] sm:max-h-[420px] w-auto max-w-full object-contain filter contrast-105 drop-shadow-2xl transition-transform duration-300 group-hover:scale-102"
+                  className="max-h-[300px] sm:max-h-[420px] w-auto max-w-full object-contain filter contrast-105 drop-shadow-2xl transition-transform duration-300 group-hover:scale-102"
                 />
               </div>
 
@@ -325,13 +327,16 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
               </div>
 
               {/* Buying CTA Controls */}
-              <div className="border-t border-[#2C2C2C] pt-4">
+              <div className="border-t border-[#2C2C2C] pt-4 pb-[env(safe-area-inset-bottom)]">
                 <PurchaseActions
                   productId={product._id}
+                  productTitle={product.title}
                   variantId={activeVariant?._id}
                   slug={product.slug}
                   availableStock={availableStock}
                   selectedSize={selectedSize}
+                  activeImageUrl={selectedImage}
+                  sourceImageRef={mainImgRef}
                   onValidate={validatePurchase}
                 />
               </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { EditorialSectionTitle } from '../EditorialSectionTitle.js';
 
 interface CategoryMosaicProps {
   products?: any[];
@@ -46,18 +47,11 @@ export const CategoryMosaic: React.FC<CategoryMosaicProps> = ({ products = [] })
 
   return (
     <section className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-raw-border">
-      <div className="flex items-baseline justify-between border-b border-raw-border pb-3 mb-6">
-        <h2 className="font-condensed font-semibold text-3xl md:text-5xl uppercase text-raw-accent tracking-tight">
-          CATEGORIES
-        </h2>
-        <Link
-          to="/shop"
-          className="font-mono text-xs uppercase tracking-widest text-raw-cream hover:text-raw-accent transition-colors flex items-center gap-1"
-        >
-          <span>SHOP ALL</span>
-          <span className="text-raw-accent">↗</span>
-        </Link>
-      </div>
+      <EditorialSectionTitle
+        title="CATEGORIES"
+        viewAllLink="/shop"
+        viewAllText="SHOP ALL"
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {activeCategories.map((cat) => (
@@ -74,13 +68,13 @@ export const CategoryMosaic: React.FC<CategoryMosaicProps> = ({ products = [] })
               className="absolute inset-0 w-full h-full object-contain p-6 transition-transform duration-500 ease-out group-hover:scale-105"
             />
             <div className="relative z-20 space-y-1">
-              <span className="font-mono text-xs text-raw-accent font-semibold block">
+              <span className="font-mono text-xs text-raw-accent font-semibold tabular-nums block">
                 {cat.count} {cat.count === 1 ? 'ARTICLE' : 'ARTICLES'}
               </span>
-              <h3 className="font-condensed font-semibold text-2xl md:text-4xl uppercase text-raw-cream group-hover:text-raw-accent transition-colors">
+              <h3 className="font-display font-bold text-2xl md:text-3xl tracking-[-0.03em] uppercase text-raw-cream group-hover:text-raw-accent transition-colors">
                 {cat.title}
               </h3>
-              <p className="text-xs sm:text-sm text-raw-muted">{cat.subtitle}</p>
+              <p className="font-sans text-xs sm:text-sm text-raw-muted">{cat.subtitle}</p>
             </div>
           </Link>
         ))}

@@ -66,7 +66,7 @@ export const NewArrivalsPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F0EFDA] pt-24 pb-24">
+    <div className="min-h-screen text-[#F0EFDA] pt-24 pb-24">
       {/* 1. Page Header (Exact Copy & Branding) */}
       <section className="relative px-4 sm:px-6 max-w-7xl mx-auto flex flex-col items-center text-center pt-4 pb-2">
         <div className="flex items-center gap-2 mb-2">
@@ -76,11 +76,22 @@ export const NewArrivalsPage: React.FC = () => {
           </span>
         </div>
 
-        <h1 className="font-display font-black text-4xl sm:text-6xl md:text-7xl uppercase tracking-tight text-[#F0EFDA] leading-none mb-3">
-          FRESH OFF THE LINE
+        <h1 className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 mb-3">
+          <span
+            className="font-serif italic font-semibold text-[#F0EFDA] lowercase tracking-[-0.03em] leading-none"
+            style={{ fontSize: 'var(--text-italic-accent)' }}
+          >
+            new
+          </span>
+          <span
+            className="font-display font-bold uppercase tracking-[-0.04em] text-[#FF1717] leading-[0.95]"
+            style={{ fontSize: 'var(--text-section)' }}
+          >
+            FRESH OFF THE LINE
+          </span>
         </h1>
 
-        <p className="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#A6A59A] max-w-lg">
+        <p className="font-sans text-sm sm:text-base text-[#A6A59A] max-w-lg leading-[1.55]">
           New pieces. Your next rotation.
         </p>
       </section>

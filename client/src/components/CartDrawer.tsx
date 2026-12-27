@@ -7,21 +7,39 @@ import { formatINR } from '../lib/api.js';
 export const CartDrawer: React.FC = () => {
   const { cart, isCartOpen, closeCart, updateQuantity, removeItem } = useCart();
   const navigate = useNavigate();
+  const closeBtnRef = React.useRef<HTMLButtonElement>(null);
+  const savedScrollYRef = React.useRef<number>(0);
 
   useEffect(() => {
+    if (!isCartOpen) return;
+
+    savedScrollYRef.current = window.scrollY;
+    const prevOverflow = document.body.style.overflow;
+    const prevPosition = document.body.style.position;
+    const prevTop = document.body.style.top;
+    const prevWidth = document.body.style.width;
+
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollYRef.current}px`;
+    document.body.style.width = '100%';
+
+    window.setTimeout(() => closeBtnRef.current?.focus(), 40);
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isCartOpen) closeCart();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCart();
+      }
     };
 
-    if (isCartOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
+      document.body.style.position = prevPosition;
+      document.body.style.top = prevTop;
+      document.body.style.width = prevWidth;
+      window.scrollTo({ top: savedScrollYRef.current, behavior: 'instant' as ScrollBehavior });
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isCartOpen, closeCart]);
@@ -29,27 +47,33 @@ export const CartDrawer: React.FC = () => {
   if (!isCartOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
+    <div
+      className="fixed inset-0 z-[70] overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shopping Bag"
+    >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
         onClick={closeCart}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <aside className="w-screen max-w-[420px] bg-raw-bg border-l border-raw-border flex flex-col justify-between shadow-2xl">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
+        <aside className="w-screen max-w-[420px] h-[100dvh] bg-raw-bg border-l border-raw-border flex flex-col justify-between shadow-2xl">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-raw-border">
+          <div className="flex items-center justify-between px-5 sm:px-6 py-4 pt-[max(1rem,env(safe-area-inset-top))] border-b border-raw-border">
             <h2 className="font-display font-bold text-base tracking-wider uppercase flex items-center gap-2 text-raw-cream">
-              <span>YOUR CART</span>
+              <span>YOUR BAG</span>
               {cart && cart.itemCount > 0 && (
                 <span className="text-raw-accent font-mono font-bold">({cart.itemCount})</span>
               )}
             </h2>
             <button
+              ref={closeBtnRef}
               onClick={closeCart}
-              className="text-raw-muted hover:text-raw-accent transition-colors p-1"
-              aria-label="Close Cart"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-raw-muted hover:text-raw-accent transition-colors"
+              aria-label="Close Shopping Bag"
             >
               <X className="w-5 h-5" />
             </button>
@@ -72,9 +96,9 @@ export const CartDrawer: React.FC = () => {
                 </Link>
               </div>
             ) : (
-              cart.items.map((item) => (
+              cart.items.map((item, idx) => (
                 <div
-                  key={item.variantId}
+                  key={`${item.variantId}-${idx}`}
                   className="flex gap-4 pb-6 border-b border-raw-border/40 group"
                 >
                   {/* Item Image */}
@@ -152,7 +176,7 @@ export const CartDrawer: React.FC = () => {
 
           {/* Footer & Checkout Action */}
           {cart && cart.items.length > 0 && (
-            <div className="p-6 border-t border-raw-border bg-raw-surface space-y-4">
+            <div className="p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-raw-border bg-raw-surface space-y-4">
               <div className="flex justify-between items-baseline font-mono text-xs">
                 <span className="text-raw-muted uppercase tracking-wider">SUBTOTAL</span>
                 <span className="font-bold text-sm text-raw-accent">
@@ -171,9 +195,9 @@ export const CartDrawer: React.FC = () => {
                 <Link
                   to="/cart"
                   onClick={closeCart}
-                  className="w-full text-center py-2.5 border border-raw-border text-raw-cream font-mono text-xs uppercase tracking-wider hover:border-raw-cream transition-colors"
+                  className="w-full min-h-[44px] flex items-center justify-center py-2.5 border border-raw-border text-raw-cream font-mono text-xs uppercase tracking-wider hover:border-raw-cream transition-colors"
                 >
-                  VIEW CART
+                  VIEW BAG
                 </Link>
 
                 <button
@@ -182,7 +206,7 @@ export const CartDrawer: React.FC = () => {
                     closeCart();
                     navigate('/checkout');
                   }}
-                  className="w-full py-3 bg-raw-accent hover:bg-raw-accentHover disabled:bg-raw-border disabled:text-raw-muted text-white font-condensed font-bold text-sm tracking-wider uppercase transition-colors shadow-lg"
+                  className="w-full min-h-[48px] py-3 bg-raw-accent hover:bg-raw-accentHover disabled:bg-raw-border disabled:text-raw-muted text-white font-condensed font-bold text-sm tracking-wider uppercase transition-colors shadow-lg"
                 >
                   {cart.hasUnavailableItems ? 'REMOVE UNAVAILABLE ITEMS FIRST' : 'CHECKOUT'}
                 </button>

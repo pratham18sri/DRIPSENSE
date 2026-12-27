@@ -19,7 +19,7 @@ const CARD_ASSETS = [
 
 export const PhotoStackLoader: React.FC<PhotoStackLoaderProps> = ({
   onComplete,
-  heroPosterUrl = '/uploads/articles/ds-spine-star-panelled-tee/hanger-front-v2.webp',
+  heroPosterUrl = '/uploads/brand/drip-sense-hero-campaign-1344.webp',
   brandName = 'DRIP SENSE',
 }) => {
   const [isRendered, setIsRendered] = useState(true);
@@ -308,7 +308,9 @@ export const PhotoStackLoader: React.FC<PhotoStackLoaderProps> = ({
                   <img
                     src={imageSrc}
                     alt={card.alt}
-                    className="w-full h-full object-contain p-3 filter contrast-105"
+                    className={`w-full h-full filter contrast-105 ${
+                      isFinal ? 'object-cover object-[50%_20%]' : 'object-contain p-3'
+                    }`}
                     loading="eager"
                   />
                 </div>
@@ -316,7 +318,7 @@ export const PhotoStackLoader: React.FC<PhotoStackLoaderProps> = ({
                 {/* Subtitle / Serial Metadata on Photo Mat Bottom Margin */}
                 <div className="pt-2 text-center overflow-hidden">
                   <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-[#666] font-semibold block truncate">
-                    {card.serial}
+                    {isFinal ? '06 / DRIP SENSE CAMPAIGN' : card.serial}
                   </span>
                 </div>
               </div>

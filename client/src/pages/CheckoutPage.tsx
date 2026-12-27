@@ -76,7 +76,7 @@ export const CheckoutPage: React.FC = () => {
 
   if (!cart || cart.items.length === 0) {
     return (
-      <div className="min-h-screen bg-raw-bg pt-28 px-4 text-center">
+      <div className="min-h-screen pt-28 px-4 text-center">
         <h2 className="font-display font-bold text-2xl uppercase text-raw-cream mb-4">
           YOUR BAG IS EMPTY
         </h2>
@@ -257,7 +257,7 @@ export const CheckoutPage: React.FC = () => {
   const totalCalculatedPaise = cart.subtotalPaise - (cart.discountPaise || 0) + deliveryFeePaise;
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-20 pb-20 px-4 md:px-8 text-raw-cream max-w-6xl mx-auto">
+    <div className="min-h-screen pt-20 pb-20 px-4 md:px-8 text-raw-cream max-w-6xl mx-auto">
       <Link
         to="/cart"
         className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-raw-muted hover:text-raw-accent transition-colors mb-8"

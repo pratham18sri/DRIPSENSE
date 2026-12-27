@@ -79,23 +79,29 @@ export const ShopPage: React.FC<ShopPageProps> = ({ forcedSaleOnly, forcedNewOnl
   const titleWord = forcedSaleOnly ? 'SALE' : forcedNewOnly ? 'NEW' : 'ALL';
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-7xl mx-auto">
+    <div className="min-h-screen pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-7xl mx-auto">
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-baseline justify-between border-b border-raw-border pb-4 mb-6 gap-4">
-        <h1 className="flex items-baseline gap-2">
-          <span className="font-serif italic font-normal text-3xl md:text-4xl text-raw-cream lowercase">
+        <h1 className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <span
+            className="font-serif italic font-semibold text-raw-cream lowercase tracking-[-0.03em] leading-none"
+            style={{ fontSize: 'var(--text-italic-accent)' }}
+          >
             shop
           </span>
-          <span className="font-display font-black text-4xl md:text-6xl uppercase text-raw-accent tracking-tighter">
+          <span
+            className="font-display font-bold uppercase text-raw-accent tracking-[-0.04em] leading-[0.96]"
+            style={{ fontSize: 'var(--text-section)' }}
+          >
             {titleWord}
           </span>
         </h1>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
           {/* Toggle Filter Button */}
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center gap-2 px-4 py-2 border font-mono text-xs uppercase tracking-wider transition-colors ${
+            className={`min-h-[42px] flex items-center gap-2 px-4 py-2 border font-mono text-xs uppercase tracking-wider transition-colors shrink-0 ${
               showFilters ? 'bg-raw-accent border-raw-accent text-white' : 'border-raw-border bg-raw-surface text-raw-cream hover:border-raw-accent'
             }`}
           >
@@ -107,7 +113,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({ forcedSaleOnly, forcedNewOnl
           <select
             value={sort}
             onChange={(e) => updateFilter('sort', e.target.value)}
-            className="px-3 py-2 bg-raw-surface border border-raw-border font-mono text-xs uppercase tracking-wider text-raw-cream focus:outline-none focus:border-raw-accent"
+            className="flex-1 sm:flex-initial min-w-0 max-w-full px-3 py-2 min-h-[42px] bg-raw-surface border border-raw-border font-mono text-base md:text-xs uppercase tracking-wider text-raw-cream focus:outline-none focus:border-raw-accent truncate"
           >
             <option value="relevance">SORT: RELEVANCE</option>
             <option value="newest">SORT: NEWEST</option>

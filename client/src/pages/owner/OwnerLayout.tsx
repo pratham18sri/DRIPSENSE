@@ -161,26 +161,27 @@ export const OwnerLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Operational Bar */}
-        <header className="h-16 bg-raw-surface border-b border-raw-border flex items-center justify-between px-6 shrink-0 font-mono text-xs">
-          <div className="flex items-center gap-4">
+        <header className="h-16 bg-raw-surface border-b border-raw-border flex items-center justify-between px-3 sm:px-6 shrink-0 font-mono text-xs gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden text-raw-muted hover:text-raw-cream p-1.5 border border-raw-border"
+              aria-label="Open owner sidebar navigation"
+              className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center text-raw-muted hover:text-raw-cream border border-raw-border shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
 
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-raw-muted">
-              <span>ATELIER</span>
-              <span>/</span>
-              <span className="text-raw-cream font-bold">{currentItem.label}</span>
+            <div className="flex items-center gap-1.5 sm:gap-2 text-raw-muted min-w-0 truncate">
+              <span className="hidden sm:inline">ATELIER</span>
+              <span className="hidden sm:inline">/</span>
+              <span className="text-raw-cream font-bold truncate">{currentItem.label}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             {/* Quick Filter / Search */}
-            <div className="hidden sm:flex items-center gap-2 bg-raw-bg border border-raw-border px-3 py-1.5 text-xs text-raw-cream">
+            <div className="hidden md:flex items-center gap-2 bg-raw-bg border border-raw-border px-3 py-1.5 text-xs text-raw-cream">
               <Search className="w-3.5 h-3.5 text-raw-muted" />
               <input
                 type="text"
@@ -196,9 +197,9 @@ export const OwnerLayout: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center gap-2 border-l border-raw-border pl-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span className="text-emerald-400 font-bold uppercase text-[10px]">
+            <div className="flex items-center gap-2 sm:border-l sm:border-raw-border sm:pl-4">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+              <span className="hidden sm:inline text-emerald-400 font-bold uppercase text-[10px]">
                 REPLICA SET CONNECTED
               </span>
             </div>
@@ -206,7 +207,7 @@ export const OwnerLayout: React.FC = () => {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 p-6 sm:p-8 overflow-y-auto">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 overflow-y-auto overflow-x-hidden min-w-0">
           <Outlet />
         </main>
       </div>

@@ -39,14 +39,14 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-28 pb-24 text-raw-cream">
+    <div className="min-h-screen pt-28 pb-24 text-raw-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="border-b border-raw-border pb-8 mb-12">
           <span className="font-mono text-xs uppercase tracking-widest text-raw-accent block mb-2">
             [ ATELIER CONCIERGE ]
           </span>
-          <h1 className="font-display font-black text-5xl sm:text-7xl uppercase tracking-tighter">
+          <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tighter break-words">
             GET IN TOUCH
           </h1>
           <p className="font-mono text-xs text-raw-muted uppercase tracking-wider mt-2">
@@ -55,7 +55,7 @@ export const ContactPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Verified Operating Locations & Owner Contacts */}
+          {/* Operating Locations & Support Guidance (Founder phone cards live exclusively in footer) */}
           <div className="lg:col-span-5 space-y-6 text-sm">
             <div className="bg-raw-surface border border-raw-border p-6 space-y-4">
               <h2 className="font-condensed font-semibold text-xl uppercase tracking-wider text-raw-cream pb-2 border-b border-raw-border">
@@ -71,40 +71,17 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-raw-surface border border-raw-border p-6 space-y-4">
+            <div className="bg-raw-surface border border-raw-border p-6 space-y-3">
               <h2 className="font-condensed font-semibold text-xl uppercase tracking-wider text-raw-cream pb-2 border-b border-raw-border">
-                DIRECT OWNER CONTACTS
+                DIRECT CALL &amp; WHATSAPP
               </h2>
-              {[
-                { name: 'Pratham', phone: '+91 70177 89326' },
-                { name: 'Priyanshu', phone: '+91 94859 04720' },
-              ].map((owner) => {
-                const digits = owner.phone.replace(/\D/g, '');
-                return (
-                  <div key={owner.name} className="p-3 bg-raw-bg border border-raw-border flex items-center justify-between gap-3">
-                    <div>
-                      <span className="font-semibold text-raw-cream block">{owner.name}</span>
-                      <span className="font-mono text-xs text-raw-muted">{owner.phone}</span>
-                    </div>
-                    <div className="flex items-center gap-2 font-mono text-xs">
-                      <a
-                        href={`tel:+${digits}`}
-                        className="px-3 py-1.5 border border-raw-border hover:border-raw-accent text-raw-cream inline-flex items-center gap-1"
-                      >
-                        <Phone className="w-3.5 h-3.5 text-raw-accent" /> Call
-                      </a>
-                      <a
-                        href={`https://wa.me/${digits}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white inline-flex items-center gap-1"
-                      >
-                        WhatsApp
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
+              <p className="text-raw-muted leading-relaxed text-xs sm:text-sm">
+                For direct Call and WhatsApp lines, use the{' '}
+                <a href="#founders" className="text-raw-cream underline hover:text-raw-accent">
+                  Meet the Founders
+                </a>{' '}
+                section in the page footer below, or submit your ticket using the concierge form.
+              </p>
             </div>
 
             <div className="bg-raw-surface border border-raw-border p-6 space-y-3">
@@ -112,7 +89,7 @@ export const ContactPage: React.FC = () => {
                 ORDER SUPPORT NOTE
               </h3>
               <p className="text-raw-muted leading-relaxed text-xs sm:text-sm">
-                For order inquiries or sizing questions, include your Order Reference (e.g. <span className="text-raw-cream font-mono">FRM-1A2B3C</span>) in the form or WhatsApp message.
+                For order inquiries or sizing questions, include your Order Reference (e.g. <span className="text-raw-cream font-mono">FRM-1A2B3C</span>) in the form or message.
               </p>
             </div>
           </div>

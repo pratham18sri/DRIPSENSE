@@ -93,16 +93,16 @@ export const HangingProductCard: React.FC<HangingProductCardProps> = ({
             </span>
           </div>
 
-          {/* Polaroid Bottom Label: Authentic subtle imprint */}
-          <div className="mt-2.5 px-1 flex flex-col justify-between">
-            <span className="font-mono text-[9px] sm:text-[10px] text-[#2C2C2C] uppercase tracking-wider font-bold truncate block">
+          {/* Polaroid Bottom Label: Clean readable utilitarian typography */}
+          <div className="mt-2.5 px-1 flex flex-col justify-between gap-1">
+            <span className="font-mono text-[11px] sm:text-xs text-[#1B1B1B] uppercase tracking-tight font-semibold truncate block">
               {product.title}
             </span>
-            <div className="flex items-center justify-between mt-1">
-              <span className="font-mono text-[9px] text-[#666666] uppercase tracking-wider">
+            <div className="flex items-center justify-between gap-2 font-mono tabular-nums">
+              <span className="text-[10px] text-[#555555] uppercase tracking-wide truncate">
                 {categoryText}
               </span>
-              <span className="font-mono text-[10px] sm:text-[11px] font-black text-[#FF1717]">
+              <span className="text-xs font-bold text-[#FF1717] shrink-0">
                 {priceFormatted}
               </span>
             </div>

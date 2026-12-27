@@ -25,7 +25,7 @@ export const CartPage: React.FC = () => {
 
   if (!cart || cart.items.length === 0) {
     return (
-      <div className="min-h-screen bg-raw-bg pt-28 pb-20 px-4 text-center max-w-xl mx-auto">
+      <div className="min-h-screen pt-28 pb-20 px-4 text-center max-w-xl mx-auto">
         <div className="border border-raw-border bg-raw-surface p-12 space-y-5">
           <ShoppingBag className="w-12 h-12 text-raw-muted stroke-1 mx-auto" />
           <h2 className="font-display font-black text-2xl uppercase text-raw-cream">
@@ -46,7 +46,7 @@ export const CartPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-7xl mx-auto">
+    <div className="min-h-screen pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-7xl mx-auto">
       <Link
         to="/shop"
         className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-raw-muted hover:text-raw-accent transition-colors mb-6"
@@ -60,9 +60,9 @@ export const CartPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-8">
         {/* Items List (Left Col 8) */}
         <div className="lg:col-span-8 space-y-4">
-          {cart.items.map((item) => (
+          {cart.items.map((item, idx) => (
             <div
-              key={item.variantId}
+              key={`${item.variantId}-${idx}`}
               className="p-4 bg-raw-surface border border-raw-border flex gap-4 md:gap-6 items-center justify-between"
             >
               <div className="w-20 h-20 md:w-24 md:h-24 bg-raw-bg border border-raw-border p-2 flex-shrink-0 flex items-center justify-center">

@@ -71,17 +71,17 @@ export const DropsSection: React.FC<DropsSectionProps> = ({
     <section
       id="drops"
       aria-label="Latest Drops Floating Gallery"
-      className="relative w-full h-screen max-h-screen pt-20 pb-4 bg-[#0A0A0A] text-[#F0EFDA] overflow-hidden select-none flex flex-col justify-between"
+      className="relative w-full h-[100dvh] max-h-[100dvh] pt-20 pb-4 bg-[#0A0A0A]/75 text-[#F0EFDA] overflow-hidden select-none flex flex-col justify-between"
     >
       {/* Background Subtle Atmospheric Vignette with Ambient Red Backlight Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(40,15,15,0.45)_0%,_rgba(15,10,10,0.85)_65%,_#0A0A0A_100%)] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-[#FF1717]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] max-w-full h-[450px] bg-[#FF1717]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Screen Reader Accessible Title */}
       <h1 className="sr-only">LATEST DROPS - DRIP SENSE FLOATING ARCHIVE</h1>
 
       {/* Floating Gallery Experience */}
-      <div className="relative z-10 w-full h-[calc(100vh-100px)] flex flex-col justify-between px-2 sm:px-4">
+      <div className="relative z-10 w-full h-[calc(100dvh-100px)] flex flex-col justify-between px-2 sm:px-4">
         {loading && products.length === 0 ? (
           <div className="flex-1 flex items-center justify-center font-mono text-xs uppercase tracking-widest text-[#A6A59A]">
             LOADING DRIP SENSE ARCHIVE...

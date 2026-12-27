@@ -58,6 +58,51 @@ export interface IStoreSettings extends Document {
     emailConfigured: boolean;
     simulatorEnabled: boolean;
   };
+  backgroundTexture?: {
+    enabled: boolean;
+    textureUrl: string;
+    overlayOpacity: number;
+  };
+  sloganStrip?: {
+    enabled: boolean;
+    speedPxPerSec: number;
+    items: {
+      text: string;
+      linkUrl?: string;
+    }[];
+  };
+  campaignVideo?: {
+    enabled: boolean;
+    videoUrl: string;
+    posterUrl: string;
+    heading: string;
+    supportingText: string;
+    focalPoint: string;
+    autoplayMuted: boolean;
+    loop: boolean;
+    hasAudio?: boolean;
+  };
+  campaignHero?: {
+    displayMode: 'campaign_background';
+    imageUrl: string;
+    focalPoint: string;
+    eyebrow: string;
+    headingPrefix: string;
+    headingHighlight: string;
+    supportingText: string;
+  };
+  brandStory?: {
+    title: string;
+    label: string;
+    introStatement: string;
+    storyContent: string;
+    galleryImages: { url: string; caption?: string }[];
+    draftIntro: string;
+    draftStory: string;
+    draftGalleryImages: { url: string; caption?: string }[];
+    isPublished: boolean;
+    publishedAt?: Date;
+  };
   createdAt: Date;
   updatedAt: Date;
 }
@@ -84,6 +129,7 @@ const StoreSettingsSchema = new Schema<IStoreSettings>(
       default: [
         { name: 'Pratham', phone: '+91 70177 89326', roleLabel: 'Co-Founder' },
         { name: 'Priyanshu', phone: '+91 94859 04720', roleLabel: 'Co-Founder' },
+        { name: 'Sachin', phone: '+91 98709 04536', roleLabel: 'Co-Founder' },
       ],
     },
     operatingLocations: {
@@ -149,6 +195,71 @@ const StoreSettingsSchema = new Schema<IStoreSettings>(
       razorpayConfigured: { type: Boolean, default: false },
       emailConfigured: { type: Boolean, default: false },
       simulatorEnabled: { type: Boolean, default: true },
+    },
+    backgroundTexture: {
+      enabled: { type: Boolean, default: true },
+      textureUrl: { type: String, default: '/textures/charcoal-texture.webp' },
+      overlayOpacity: { type: Number, default: 0.42 },
+    },
+    sloganStrip: {
+      enabled: { type: Boolean, default: true },
+      speedPxPerSec: { type: Number, default: 44 },
+      items: {
+        type: [
+          {
+            text: { type: String, required: true },
+            linkUrl: { type: String },
+          },
+        ],
+        default: [
+          { text: 'DRIP SENSE', linkUrl: '/' },
+          { text: 'WEAR YOUR OWN SIGNAL', linkUrl: '/drops' },
+          { text: 'EXPLORE THE WARDROBE', linkUrl: '#wardrobe' },
+          { text: 'YOUR NEXT ROTATION', linkUrl: '/new' },
+          { text: 'MAKE IT YOURS', linkUrl: '/shop' },
+        ],
+      },
+    },
+    campaignVideo: {
+      enabled: { type: Boolean, default: true },
+      videoUrl: { type: String, default: '/uploads/brand/drip-sense-campaign-film.mp4' },
+      posterUrl: { type: String, default: '/uploads/brand/drip-sense-campaign-poster.webp' },
+      heading: { type: String, default: 'DRIP IN MOTION' },
+      supportingText: { type: String, default: 'See the collection in movement.' },
+      focalPoint: { type: String, default: '50% 25%' },
+      autoplayMuted: { type: Boolean, default: true },
+      loop: { type: Boolean, default: true },
+      hasAudio: { type: Boolean, default: true },
+    },
+    campaignHero: {
+      displayMode: { type: String, default: 'campaign_background' },
+      imageUrl: { type: String, default: '/uploads/brand/drip-sense-hero-campaign-1344.webp' },
+      focalPoint: { type: String, default: '50% 20%' },
+      eyebrow: { type: String, default: 'DRESS THE UNCONVENTIONAL' },
+      headingPrefix: { type: String, default: 'WEAR THE STREETWEAR' },
+      headingHighlight: { type: String, default: '"DRIP SENSE"' },
+      supportingText: {
+        type: String,
+        default: 'Graphic tees, panelled jerseys, zip hoodies, and wide-leg lowers crafted under the Drip sense identity.',
+      },
+    },
+    brandStory: {
+      title: { type: String, default: 'OUR STORY' },
+      label: { type: String, default: 'DRIP SENSE' },
+      introStatement: { type: String, default: '' },
+      storyContent: { type: String, default: '' },
+      galleryImages: {
+        type: [{ url: { type: String, required: true }, caption: { type: String } }],
+        default: [],
+      },
+      draftIntro: { type: String, default: '' },
+      draftStory: { type: String, default: '' },
+      draftGalleryImages: {
+        type: [{ url: { type: String, required: true }, caption: { type: String } }],
+        default: [],
+      },
+      isPublished: { type: Boolean, default: false },
+      publishedAt: { type: Date },
     },
   },
   { timestamps: true }

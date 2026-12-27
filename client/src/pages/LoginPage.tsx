@@ -32,7 +32,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-28 pb-20 px-4 flex items-center justify-center text-raw-cream">
+    <div className="min-h-screen pt-28 pb-20 px-4 flex items-center justify-center text-raw-cream">
       <div className="w-full max-w-md bg-raw-surface border border-raw-border p-8 space-y-6">
         <div className="text-center space-y-2 border-b border-raw-border pb-4 flex flex-col items-center">
           <img src="/logo/drip-sense-logo.png" alt="Drip sense" className="h-16 w-auto object-contain mb-1" />

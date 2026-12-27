@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   Heart,
@@ -38,7 +38,10 @@ export const ProductDetailPage: React.FC = () => {
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [buyingNow, setBuyingNow] = useState(false);
   const [sizePrompt, setSizePrompt] = useState('');
+  const [cartError, setCartError] = useState('');
   const [storePolicy, setStorePolicy] = useState<any>(null);
+  const primaryImgRef = useRef<HTMLImageElement | null>(null);
+  const pendingActionRef = useRef(false);
 
   // Image zoom lightbox modal state
   const [zoomImage, setZoomImage] = useState<string | null>(null);
@@ -98,7 +101,7 @@ export const ProductDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-[#FF1717] animate-spin" />
       </div>
     );
@@ -106,7 +109,7 @@ export const ProductDetailPage: React.FC = () => {
 
   if (error || !product) {
     return (
-      <div className="min-h-screen bg-[#0A0A0A] pt-28 px-4 text-center">
+      <div className="min-h-screen pt-28 px-4 text-center">
         <h2 className="font-display font-black text-3xl uppercase text-[#F0EFDA] mb-4">
           PIECE NOT FOUND
         </h2>
@@ -162,39 +165,48 @@ export const ProductDetailPage: React.FC = () => {
       : 0;
 
   const handleAddToCart = async () => {
+    setCartError('');
     if (allSizes.length > 0 && !selectedSize) {
       setSizePrompt('Please select a size.');
       return;
     }
     setSizePrompt('');
-    if (!activeVariant || isOutOfStock || currentPricePaise <= 0 || addingToCart || buyingNow) return;
+    if (pendingActionRef.current || !activeVariant || isOutOfStock || currentPricePaise <= 0 || addingToCart || buyingNow) return;
+    pendingActionRef.current = true;
     setAddingToCart(true);
     try {
-      await addItem(activeVariant._id, quantity);
+      await addItem(activeVariant._id, quantity, {
+        imageUrl: galleryImages[0] || product.cutoutImage || product.coverImage,
+        sourceEl: primaryImgRef.current,
+        productTitle: product.title,
+        size: selectedSize,
+      });
       setAddedFeedback(true);
-      setTimeout(() => setAddedFeedback(false), 2500);
-      openCart();
     } catch (err: any) {
-      alert(err.message || 'Could not add to bag');
+      setCartError(err.message || 'Could not add item to bag.');
     } finally {
+      pendingActionRef.current = false;
       setAddingToCart(false);
     }
   };
 
   const handleBuyNow = async () => {
+    setCartError('');
     if (allSizes.length > 0 && !selectedSize) {
       setSizePrompt('Please select a size.');
       return;
     }
     setSizePrompt('');
-    if (!activeVariant || isOutOfStock || currentPricePaise <= 0 || addingToCart || buyingNow) return;
+    if (pendingActionRef.current || !activeVariant || isOutOfStock || currentPricePaise <= 0 || addingToCart || buyingNow) return;
+    pendingActionRef.current = true;
     setBuyingNow(true);
     try {
-      await addItem(activeVariant._id, quantity);
+      await addItem(activeVariant._id, quantity, { skipFlyAnimation: true });
       navigate('/checkout');
     } catch (err: any) {
-      alert(err.message || 'Could not initiate checkout');
+      setCartError(err.message || 'Could not initiate checkout.');
     } finally {
+      pendingActionRef.current = false;
       setBuyingNow(false);
     }
   };
@@ -232,7 +244,7 @@ export const ProductDetailPage: React.FC = () => {
     (product.category || '').toLowerCase().includes('jean');
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] pt-24 pb-20 px-4 sm:px-6 md:px-8 text-[#F0EFDA] max-w-7xl mx-auto">
+    <div className="min-h-screen pt-24 pb-20 px-4 sm:px-6 md:px-8 text-[#F0EFDA] max-w-7xl mx-auto">
       {/* Back Link */}
       <Link
         to="/shop"
@@ -264,8 +276,11 @@ export const ProductDetailPage: React.FC = () => {
               </button>
             </div>
 
-            {/* Huge Condensed Uppercase Product Name */}
-            <h1 className="font-display font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tighter text-[#F0EFDA] leading-[0.95] mb-4">
+            {/* Condensed Uppercase Product Name */}
+            <h1
+              className="font-display font-bold uppercase tracking-[-0.04em] text-[#F0EFDA] leading-[0.98] mb-4 break-words"
+              style={{ fontSize: 'clamp(1.75rem, 3.6vw, 3rem)' }}
+            >
               {product.title}
             </h1>
 
@@ -395,6 +410,7 @@ export const ProductDetailPage: React.FC = () => {
                 }}
               >
                 <img
+                  ref={idx === 0 ? primaryImgRef : undefined}
                   src={imgSrc}
                   alt={`${product.title} view ${idx + 1}`}
                   className="max-h-[480px] max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.9)] transition-transform duration-500 group-hover:scale-105"
@@ -434,17 +450,17 @@ export const ProductDetailPage: React.FC = () => {
           {/* Price & Discount (Genuine Only) */}
           <div className="flex items-baseline justify-between border-b border-[#2C2C2C] pb-4">
             <div>
-              <span className="font-mono text-3xl sm:text-4xl font-bold text-[#FF4D4D] block tracking-tight">
+              <span className="font-mono text-2xl sm:text-3xl font-bold text-[#FF4D4D] block tracking-tight tabular-nums">
                 {currentPricePaise > 0 ? formatINR(currentPricePaise) : 'PRICE PENDING'}
               </span>
               {compareAtPricePaise > currentPricePaise && (
-                <span className="font-mono text-xs text-[#A6A59A] line-through mt-0.5 block">
+                <span className="font-mono text-xs sm:text-sm text-[#A6A59A] line-through tabular-nums mt-0.5 block">
                   {formatINR(compareAtPricePaise)}
                 </span>
               )}
             </div>
             {discountPercent > 0 && (
-              <span className="bg-[#FF1717] text-white font-mono text-xs font-bold px-2.5 py-1 uppercase tracking-wider shadow-sm">
+              <span className="bg-[#FF1717] text-white font-mono text-xs font-bold tabular-nums px-2.5 py-1 uppercase tracking-wider shadow-sm">
                 {discountPercent}% OFF
               </span>
             )}
@@ -535,12 +551,12 @@ export const ProductDetailPage: React.FC = () => {
               </button>
             </div>
 
-            {/* Solid Red Add to Cart Button */}
+            {/* Solid Red Add to Bag Button */}
             <button
               type="button"
               onClick={handleAddToCart}
               disabled={isOutOfStock || addingToCart || buyingNow}
-              className="flex-1 h-12 bg-[#FF1717] hover:bg-[#E01414] disabled:bg-[#2C2C2C] disabled:text-[#A6A59A] text-white font-display font-black text-sm tracking-widest uppercase transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 min-h-[48px] bg-[#FF1717] hover:bg-[#E01414] disabled:bg-[#2C2C2C] disabled:text-[#A6A59A] text-white font-display font-black text-sm tracking-widest uppercase transition-colors shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               {addingToCart ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -552,10 +568,44 @@ export const ProductDetailPage: React.FC = () => {
               ) : isOutOfStock ? (
                 'OUT OF STOCK'
               ) : (
-                'ADD TO CART'
+                'ADD TO BAG'
               )}
             </button>
           </div>
+
+          {cartError && (
+            <div role="alert" className="p-3 bg-[#FF1717]/15 border border-[#FF1717]/40 text-[#FF4D4D] font-mono text-xs">
+              {cartError}
+            </div>
+          )}
+
+          {addedFeedback && (
+            <div
+              role="status"
+              className="p-3 bg-emerald-950/40 border border-emerald-600/50 text-emerald-300 font-mono text-xs flex flex-wrap items-center justify-between gap-2"
+            >
+              <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider">
+                <Check className="w-4 h-4 text-emerald-400" />
+                Added to Bag
+              </span>
+              <div className="flex items-center gap-4 text-[11px] tracking-wider font-bold">
+                <button
+                  type="button"
+                  onClick={openCart}
+                  className="underline text-white hover:text-[#FF1717] py-1 uppercase"
+                >
+                  View Bag →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAddedFeedback(false)}
+                  className="text-[#A6A59A] hover:text-white py-1 uppercase"
+                >
+                  Continue Shopping
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Direct Buy Now Button */}
           <button
@@ -576,7 +626,7 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Compact Description (Verified Only) */}
           {product.description && (
-            <div className="text-sm leading-relaxed text-[#F0EFDA]/90 border-t border-[#2C2C2C] pt-4">
+            <div className="font-sans text-sm sm:text-[15px] leading-[1.6] text-[#F0EFDA]/90 border-t border-[#2C2C2C] pt-4">
               {product.description}
             </div>
           )}

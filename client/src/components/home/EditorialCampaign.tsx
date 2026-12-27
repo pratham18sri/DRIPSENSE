@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export const EditorialCampaign: React.FC = () => {
   return (
-    <section className="relative w-full py-32 px-6 bg-gradient-to-b from-raw-bg via-[#161211] to-raw-bg border-b border-raw-border overflow-hidden flex flex-col items-center justify-center text-center">
+    <section className="relative w-full py-32 px-6 bg-gradient-to-b from-[#101010]/70 via-[#161211]/85 to-[#101010]/70 border-b border-raw-border overflow-hidden flex flex-col items-center justify-center text-center">
       {/* Background Ambience */}
       <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none select-none">
         <span className="font-display font-black text-[18vw] uppercase text-raw-cream tracking-tighter whitespace-nowrap">

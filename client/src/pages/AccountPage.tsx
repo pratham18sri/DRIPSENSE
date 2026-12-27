@@ -167,7 +167,7 @@ export const AccountPage: React.FC = () => {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-7xl mx-auto">
+    <div className="min-h-screen pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-baseline border-b border-raw-border pb-6 mb-8 gap-4">
         <div>
           <span className="font-mono text-xs uppercase tracking-widest text-raw-muted block mb-1">

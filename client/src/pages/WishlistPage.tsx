@@ -37,7 +37,7 @@ export const WishlistPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-7xl mx-auto">
+    <div className="min-h-screen pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-7xl mx-auto">
       <EditorialSectionTitle italicPrefix="your" title="WISHLIST" />
 
       {wishlistIds.length > 0 && (

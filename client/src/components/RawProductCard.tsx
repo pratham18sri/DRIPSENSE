@@ -61,7 +61,7 @@ export const RawProductCard: React.FC<RawProductCardProps> = ({ product, classNa
 
         {/* Red Sale Badge */}
         {discountPercent !== null && discountPercent > 0 && (
-          <span className="bg-raw-accent text-white font-mono text-[10px] font-bold px-1.5 py-0.5 tracking-wider uppercase">
+          <span className="bg-raw-accent text-white font-mono text-[11px] font-semibold tabular-nums px-1.5 py-0.5 tracking-tight uppercase">
             {discountPercent}% OFF
           </span>
         )}
@@ -78,20 +78,20 @@ export const RawProductCard: React.FC<RawProductCardProps> = ({ product, classNa
       </Link>
 
       {/* Product Information */}
-      <div className="p-4 flex flex-col justify-between border-t border-raw-border/40 gap-2">
-        <Link to={`/products/${product.slug}`} className="block">
-          <h3 className="font-condensed font-semibold text-base sm:text-lg uppercase tracking-wide text-raw-cream transition-colors duration-150 group-hover:text-raw-accent line-clamp-2 leading-snug">
+      <div className="p-3.5 sm:p-4 flex flex-col justify-between border-t border-raw-border/40 gap-2">
+        <Link to={`/products/${product.slug}`} className="block min-w-0">
+          <h3 className="font-mono font-semibold text-sm sm:text-[15px] uppercase tracking-[-0.015em] text-raw-cream transition-colors duration-150 group-hover:text-raw-accent line-clamp-2 leading-[1.32]">
             {product.title}
           </h3>
         </Link>
 
         {/* Pricing Row */}
-        <div className="flex items-baseline justify-between font-mono text-sm">
-          <span className="font-semibold text-raw-cream">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono tabular-nums">
+          <span className="font-bold text-sm sm:text-[15px] text-raw-cream">
             {formatINR(product.basePricePaise)}
           </span>
           {product.compareAtPricePaise && product.compareAtPricePaise > product.basePricePaise && (
-            <span className="text-raw-muted line-through text-xs">
+            <span className="text-raw-muted line-through text-xs sm:text-[13px] font-medium">
               {formatINR(product.compareAtPricePaise)}
             </span>
           )}

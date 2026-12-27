@@ -33,7 +33,7 @@ export const OrderConfirmationPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-raw-bg flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-raw-accent animate-spin" />
       </div>
     );
@@ -41,7 +41,7 @@ export const OrderConfirmationPage: React.FC = () => {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-raw-bg pt-28 px-4 text-center">
+      <div className="min-h-screen pt-28 px-4 text-center">
         <h2 className="font-display font-bold text-3xl uppercase text-raw-cream mb-4">
           ORDER RECORD NOT ACCESSIBLE
         </h2>
@@ -53,7 +53,7 @@ export const OrderConfirmationPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-raw-bg pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-4xl mx-auto">
+    <div className="min-h-screen pt-24 pb-20 px-4 md:px-8 text-raw-cream max-w-4xl mx-auto">
       {/* Header Banner */}
       <div className="text-center space-y-4 border-b border-raw-border pb-12">
         <div className="inline-flex p-3 bg-raw-accent/15 border border-raw-accent text-raw-accent mb-2">

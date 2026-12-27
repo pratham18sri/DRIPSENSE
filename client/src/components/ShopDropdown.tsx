@@ -70,7 +70,7 @@ export const ShopDropdown: React.FC<ShopDropdownProps> = ({ isOpen, onClose, anc
         to="/shop"
         role="menuitem"
         onClick={onClose}
-        className="w-full h-[46px] mb-4 border border-[#F0EFDA] bg-[#101010] hover:bg-[#F0EFDA] text-[#F0EFDA] hover:text-[#101010] font-condensed font-bold text-[15px] uppercase tracking-widest flex items-center justify-center rounded-none transition-colors duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1717]"
+        className="w-full h-[46px] mb-4 border border-[#F0EFDA] bg-[#101010] hover:bg-[#F0EFDA] text-[#F0EFDA] hover:text-[#101010] font-mono font-bold text-sm uppercase tracking-[0.06em] flex items-center justify-center rounded-none transition-colors duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FF1717]"
       >
         SHOP ALL
       </Link>
@@ -85,7 +85,7 @@ export const ShopDropdown: React.FC<ShopDropdownProps> = ({ isOpen, onClose, anc
               to={cat.to}
               role="menuitem"
               onClick={onClose}
-              className="font-condensed font-bold text-[19px] leading-tight tracking-normal text-[#F0EFDA] hover:text-[#FF1717] focus:text-[#FF1717] uppercase text-left transition-colors duration-150 focus:outline-none"
+              className="font-mono font-bold text-sm leading-tight tracking-[-0.02em] text-[#F0EFDA] hover:text-[#FF1717] focus:text-[#FF1717] uppercase text-left transition-colors duration-150 focus:outline-none"
             >
               {cat.label}
             </Link>
